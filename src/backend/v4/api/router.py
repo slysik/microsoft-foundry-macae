@@ -103,7 +103,7 @@ async def init_team(
 
     # Get first available team from 4 to 1 (RFP -> Retail -> Marketing -> HR)
     # Falls back to HR if no teams are available.
-    print(f"Init team called, team_switched={team_switched}")
+    logger.debug(f"Init team called, team_switched={team_switched}")
     try:
         authenticated_user = get_authenticated_user_details(
             request_headers=request.headers
@@ -126,7 +126,7 @@ async def init_team(
 
         # If no teams available and no current team, return empty state to allow custom team upload
         if not init_team_id and not user_current_team:
-            print("No teams found in database. System ready for custom team upload.")
+            logger.info("No teams found in database. System ready for custom team upload.")
             return {
                 "status": "No teams configured. Please upload a team configuration to get started.",
                 "team_id": None,
@@ -137,9 +137,9 @@ async def init_team(
         # Use current team if available, otherwise use found team
         if user_current_team:
             init_team_id = user_current_team.team_id
-            print(f"Using user's current team: {init_team_id}")
+            logger.debug(f"Using user's current team: {init_team_id}")
         elif init_team_id:
-            print(f"Using first available team: {init_team_id}")
+            logger.debug(f"Using first available team: {init_team_id}")
             user_current_team = await team_service.handle_team_selection(
                 user_id=user_id, team_id=init_team_id
             )
@@ -153,7 +153,7 @@ async def init_team(
         if team_configuration is None:
             # If team doesn't exist, clear current team and return empty state
             await memory_store.delete_current_team(user_id)
-            print(f"Team configuration '{init_team_id}' not found. Cleared current team.")
+            logger.warning(f"Team configuration '{init_team_id}' not found. Cleared current team.")
             return {
                 "status": "Current team configuration not found. Please select or upload a team configuration.",
                 "team_id": None,
@@ -311,7 +311,7 @@ async def process_request(
             },
         )
     except Exception as e:
-        print(f"Error creating plan: {e}")
+        logger.error(f"Error creating plan: {e}")
         track_event_if_configured(
             "PlanCreationFailed",
             {
@@ -419,13 +419,13 @@ async def plan_approval(
                 orchestration_config.set_approval_result(
                     human_feedback.m_plan_id, human_feedback.approved
                 )
-                print("Plan approval received:", human_feedback)
+                logger.debug(f"Plan approval received: {human_feedback}")
 
                 try:
                     result = await PlanService.handle_plan_approval(
                         human_feedback, user_id
                     )
-                    print("Plan approval processed:", result)
+                    logger.debug(f"Plan approval processed: {result}")
 
                 except ValueError as ve:
                     logger.error(f"ValueError processing plan approval: {ve}")
@@ -611,11 +611,11 @@ async def user_clarification(
                 result = await PlanService.handle_human_clarification(
                     human_feedback, user_id
                 )
-                print("Human clarification processed:", result)
+                logger.debug(f"Human clarification processed: {result}")
             except ValueError as ve:
-                print(f"ValueError processing human clarification: {ve}")
+                logger.warning(f"ValueError processing human clarification: {ve}")
             except Exception as e:
-                print(f"Error processing human clarification: {e}")
+                logger.error(f"Error processing human clarification: {e}")
             track_event_if_configured(
                 "HumanClarificationReceived",
                 {
@@ -698,11 +698,11 @@ async def agent_message_user(
     try:
 
         result = await PlanService.handle_agent_messages(agent_message, user_id)
-        print("Agent message processed:", result)
+        logger.debug(f"Agent message processed: {result}")
     except ValueError as ve:
-        print(f"ValueError processing agent message: {ve}")
+        logger.warning(f"ValueError processing agent message: {ve}")
     except Exception as e:
-        print(f"Error processing agent message: {e}")
+        logger.error(f"Error processing agent message: {e}")
 
     track_event_if_configured(
         "AgentMessageReceived",
@@ -867,7 +867,7 @@ async def upload_team_config(
 
         # Save the configuration
         try:
-            print("Saving team configuration...", team_id)
+            logger.info(f"Saving team configuration... {team_id}")
             if team_id:
                 team_config.team_id = team_id
                 team_config.id = team_id  # Ensure id is also set for updates

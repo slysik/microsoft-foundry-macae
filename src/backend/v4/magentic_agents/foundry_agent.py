@@ -334,29 +334,3 @@ class FoundryAgentTemplate(AzureAgentBase):
                     )
         finally:
             await super().close()
-
-
-# -------------------------
-# Factory
-# -------------------------
-# async def create_foundry_agent(
-#     agent_name: str,
-#     agent_description: str,
-#     agent_instructions: str,
-#     model_deployment_name: str,
-#     mcp_config: MCPConfig | None,
-#     search_config: SearchConfig | None,
-# ) -> FoundryAgentTemplate:
-#     """Factory to create and open a FoundryAgentTemplate."""
-#     agent = FoundryAgentTemplate(
-#         agent_name=agent_name,
-#         agent_description=agent_description,
-#         agent_instructions=agent_instructions,
-#         model_deployment_name=model_deployment_name,
-#         enable_code_interpreter=True,
-#         mcp_config=mcp_config,
-#         search_config=search_config,
-
-#     )
-#     await agent.open()
-#     return agent

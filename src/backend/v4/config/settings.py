@@ -14,7 +14,6 @@ from fastapi import WebSocket
 
 # agent_framework substitutes
 from agent_framework.azure import AzureOpenAIChatClient
-# from agent_framework_azure_ai import AzureOpenAIChatClient
 from agent_framework import ChatOptions
 
 from v4.models.messages import MPlan, WebsocketMessageType
@@ -29,7 +28,6 @@ class AzureConfig:
         self.endpoint = config.AZURE_OPENAI_ENDPOINT
         self.reasoning_model = config.REASONING_MODEL_NAME
         self.standard_model = config.AZURE_OPENAI_DEPLOYMENT_NAME
-        # self.bing_connection_name = config.AZURE_BING_CONNECTION_NAME
 
         # Acquire credential (assumes app_config wrapper returns a DefaultAzureCredential or similar)
         self.credential = config.get_azure_credentials()

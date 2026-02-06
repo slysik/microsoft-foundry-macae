@@ -1,0 +1,86 @@
+# =============================================================================
+# L300 Azure AI Search Vector Index & Q&A Agent Dependencies
+# =============================================================================
+#
+# INSTALLATION:
+#   pip install -r requirements.txt
+#
+# NOTE: These dependencies are specific to the L300 learning module and may
+# overlap with the main project's requirements.txt
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Azure AI Search SDK
+# -----------------------------------------------------------------------------
+# Primary SDK for creating and managing Azure AI Search indexes
+# Key classes: SearchIndexClient, SearchClient, SearchField, VectorSearch
+# Docs: https://learn.microsoft.com/en-us/python/api/azure-search-documents
+azure-search-documents>=11.4.0
+
+# -----------------------------------------------------------------------------
+# Azure Identity
+# -----------------------------------------------------------------------------
+# Authentication library supporting multiple credential types:
+# - DefaultAzureCredential: Tries multiple auth methods (recommended)
+# - AzureCliCredential: Uses Azure CLI login
+# - ManagedIdentityCredential: For Azure-hosted applications
+azure-identity>=1.15.0
+
+# -----------------------------------------------------------------------------
+# Azure AI Foundry / Projects SDK
+# -----------------------------------------------------------------------------
+# SDK for Azure AI Foundry agent creation and management
+# Key classes: AIProjectClient, AgentsClient
+# Enables: Agent creation with tools (azure_ai_search, code_interpreter)
+# Note: Beta version - API may change
+azure-ai-projects>=1.0.0b11
+
+# -----------------------------------------------------------------------------
+# OpenAI SDK
+# -----------------------------------------------------------------------------
+# Used for generating embeddings via Azure OpenAI
+# Supports: text-embedding-3-large (3072 dims), text-embedding-3-small (1536 dims)
+# Also used for chat completions in agent interactions
+openai>=1.84.0
+
+# -----------------------------------------------------------------------------
+# Azure Resource Management - Search
+# -----------------------------------------------------------------------------
+# For programmatically creating Azure AI Search services
+# Used in create_search_resources.py to provision search service
+azure-mgmt-search>=9.0.0
+
+# -----------------------------------------------------------------------------
+# PDF Processing
+# -----------------------------------------------------------------------------
+# PyPDF2: Lightweight PDF text extraction
+# Alternatives:
+#   - pymupdf (fitz): Better formatting, faster, but larger dependency
+#   - pdfplumber: Better table extraction
+#   - azure-ai-formrecognizer: Best quality, uses Azure Document Intelligence
+PyPDF2>=3.0.0
+
+# -----------------------------------------------------------------------------
+# Environment Management
+# -----------------------------------------------------------------------------
+# Load configuration from .env files
+# Pattern: load_dotenv() then os.getenv("VAR_NAME")
+python-dotenv>=1.0.0
+
+# -----------------------------------------------------------------------------
+# CLI Formatting
+# -----------------------------------------------------------------------------
+# Rich: Beautiful terminal output with colors, tables, progress bars
+# Used in interactive_qa.py for formatted responses
+rich>=13.0.0
+
+# -----------------------------------------------------------------------------
+# Type Hints (Python 3.9+ compatibility)
+# -----------------------------------------------------------------------------
+typing-extensions>=4.8.0
+
+# -----------------------------------------------------------------------------
+# Async HTTP Client
+# -----------------------------------------------------------------------------
+# For async API calls and better performance
+aiohttp>=3.8.0

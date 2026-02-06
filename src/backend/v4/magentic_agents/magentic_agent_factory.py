@@ -12,8 +12,6 @@ from common.models.messages_af import TeamConfiguration
 from v4.common.services.team_service import TeamService
 from v4.magentic_agents.foundry_agent import FoundryAgentTemplate
 from v4.magentic_agents.models.agent_models import MCPConfig, SearchConfig
-# from v4.magentic_agents.models.agent_models import (BingConfig, MCPConfig,
-#                                                     SearchConfig)
 from v4.magentic_agents.proxy_agent import ProxyAgent
 
 
@@ -32,13 +30,6 @@ class MagenticAgentFactory:
         self.logger = logging.getLogger(__name__)
         self._agent_list: List = []
         self.team_service = team_service
-
-    # @staticmethod
-    # def parse_team_config(file_path: Union[str, Path]) -> SimpleNamespace:
-    #     """Parse JSON file into objects using SimpleNamespace."""
-    #     with open(file_path, 'r') as f:
-    #         data = json.load(f)
-    #     return json.loads(json.dumps(data), object_hook=lambda d: SimpleNamespace(**d))
 
     # Ensure only an explicit boolean True in the source sets this flag.
     def extract_use_reasoning(self, agent_obj):
@@ -190,11 +181,9 @@ class MagenticAgentFactory:
 
                 except (UnsupportedModelError, InvalidConfigurationError) as e:
                     self.logger.warning(f"Skipped agent {agent_cfg.name}: {e}")
-                    print(f"Skipped agent {agent_cfg.name}: {e}")
                     continue
                 except Exception as e:
                     self.logger.error(f"Failed to create agent {agent_cfg.name}: {e}")
-                    print(f"Failed to create agent {agent_cfg.name}: {e}")
                     continue
 
             self.logger.info(

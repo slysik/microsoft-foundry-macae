@@ -15,6 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 # Local imports
 from middleware.health_check import HealthCheckMiddleware
 from v4.api.router import app_v4
+from bot.bot_router import bot_router
 
 # Azure monitoring
 
@@ -92,6 +93,10 @@ app.add_middleware(HealthCheckMiddleware, password="", checks={})
 # v4 endpoints
 app.include_router(app_v4)
 logging.info("Added health check middleware")
+
+# Bot Framework endpoint
+app.include_router(bot_router)
+logging.info("Added Bot Framework router at /api/messages")
 
 
 @app.post("/api/user_browser_language")
